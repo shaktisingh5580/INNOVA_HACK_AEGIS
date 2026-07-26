@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd aegis-control-plane-dashboard/react-dashboard && npm run build",
+  "outputDirectory": "aegis-control-plane-dashboard/react-dashboard/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
