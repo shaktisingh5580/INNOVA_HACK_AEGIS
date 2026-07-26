@@ -1,0 +1,20 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.coverage
+.pytest_cache/
+reports/
+
+# Node / React
+node_modules/
+dist/
+.DS_Store
+
+# Environment & Logs
+.env
+*.log

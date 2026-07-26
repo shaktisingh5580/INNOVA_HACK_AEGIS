@@ -1,0 +1,130 @@
+/* =========================================================
+   AEGIS CONTROL PLANE — Design Tokens
+   Theme: Ice Blue / Navy (Light Mode)
+   ========================================================= */
+
+/*
+   Google Fonts — Three-font system
+   Inter         → Body text, buttons, table data
+   Outfit        → Hero titles, large display numbers, section headers
+   Plus Jakarta  → Card titles, nav labels, badge text
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Background & Surfaces ──────────────────────────────── */
+  --color-bg-app:          linear-gradient(135deg, #eaf7fc 0%, #d4effa 100%);
+  --color-bg-card:         rgba(255, 255, 255, 0.65);
+  --color-bg-card-hover:   rgba(255, 255, 255, 0.85);
+  --color-bg-surface:      rgba(240, 249, 253, 0.5);
+  --color-bg-input:        rgba(240, 249, 253, 0.5);
+  --color-bg-row-hover:    rgba(0, 162, 199, 0.05);
+  --color-bg-thead:        rgba(248, 252, 254, 0.6);
+
+  --color-border-card:     rgba(205, 236, 245, 0.5);
+  --color-border-subtle:   rgba(221, 240, 248, 0.5);
+  --color-border-strong:   rgba(168, 216, 236, 0.8);
+
+  /* ── Text ───────────────────────────────────────────────── */
+  --color-text-primary:    #0d3859;
+  --color-text-secondary:  #4a6e85;
+  --color-text-tertiary:   #84a2b5;
+  --color-text-label:      #5a8ba4;
+
+  /* ── Semantic Accent Colors ─────────────────────────────── */
+  --color-accent:          #00a2c7;   /* Bright Teal */
+  --color-success:         #00a2c7;   /* Teal — Execute / Pass */
+  --color-warning:         #f59e0b;   /* Warm Amber — Review */
+  --color-danger:          #e11d48;   /* Rose Red — Block */
+  --color-pending:         #84a2b5;   /* Muted Blue-Grey — Pending */
+
+  /* ── Alpha Variants ─────────────────────────────────────── */
+  --color-accent-10:       rgba(0, 162, 199, 0.10);
+  --color-accent-20:       rgba(0, 162, 199, 0.20);
+  --color-success-10:      rgba(0, 162, 199, 0.10);
+  --color-success-20:      rgba(0, 162, 199, 0.20);
+  --color-warning-10:      rgba(245, 158, 11, 0.10);
+  --color-warning-20:      rgba(245, 158, 11, 0.18);
+  --color-danger-10:       rgba(225, 29, 72, 0.08);
+  --color-danger-20:       rgba(225, 29, 72, 0.15);
+
+  /* ── Shadows (soft, light-mode appropriate) ─────────────── */
+  --card-shadow:    0 1px 4px rgba(13, 56, 89, 0.06),
+                    0 10px 25px -5px rgba(13, 56, 89, 0.08);
+  --glow-accent:    0 0 0 3px rgba(0, 162, 199, 0.20);
+  --glow-success:   0 0 0 3px rgba(0, 162, 199, 0.20);
+  --glow-warning:   0 0 0 3px rgba(245, 158, 11, 0.20);
+  --glow-danger:    0 0 0 3px rgba(225, 29, 72, 0.20);
+  --focus-ring:     0 0 0 3px rgba(0, 162, 199, 0.30);
+
+  /* ── Typography ─────────────────────────────────────────── */
+  /*
+    --font-sans     → Inter      | Body text, table data, form inputs, buttons
+    --font-heading  → Plus Jakarta Sans | Card titles, nav items, badges, labels
+    --font-display  → Outfit     | Hero numbers, large section headers, TTL timer
+    --font-mono     → JetBrains Mono   | Hashes, timestamps, code payloads
+  */
+  --font-sans:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading:   'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-display:   'Outfit', 'Inter', sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --font-size-xs:   0.688rem;   /* 11px */
+  --font-size-sm:   0.75rem;    /* 12px */
+  --font-size-base: 0.875rem;   /* 14px */
+  --font-size-md:   1rem;       /* 16px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.25rem;    /* 20px */
+  --font-size-2xl:  1.5rem;     /* 24px */
+  --font-size-3xl:  2rem;       /* 32px */
+
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+
+  --line-height-tight:  1.2;
+  --line-height-normal: 1.5;
+  --line-height-loose:  1.75;
+
+  --letter-spacing-tight:  -0.02em;
+  --letter-spacing-normal:  0em;
+  --letter-spacing-wide:    0.06em;
+  --letter-spacing-widest:  0.12em;
+
+  /* ── Spacing ────────────────────────────────────────────── */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+
+  /* ── Border Radius ──────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ────────────────────────────────────────── */
+  --transition-fast:    120ms ease-out;
+  --transition-normal:  200ms ease-out;
+  --transition-slow:    350ms ease-out;
+  --transition-exit:    200ms ease-in;
+
+  /* ── Z-Index Scale ──────────────────────────────────────── */
+  --z-base:    0;
+  --z-card:    10;
+  --z-panel:   20;
+  --z-header:  30;
+  --z-alert:   100;
+  --z-tooltip: 200;
+
+  /* ── Glass border (light-mode) ──────────────────────────── */
+  --glass-blur:   blur(16px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+}

@@ -1,0 +1,224 @@
+/* =========================================================
+   AEGIS CONTROL PLANE — Global Layout
+   Theme: Ice Blue / Navy (Light Mode)
+   ========================================================= */
+
+/* ── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-app);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Subtle dot-grid pattern */
+  background-image:
+    radial-gradient(circle, rgba(0, 162, 199, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── App Shell ──────────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* ── Global Header ──────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border-card);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--color-border-subtle),
+              0 4px 16px rgba(13, 56, 89, 0.06);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-accent), #0077a8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  letter-spacing: -0.05em;
+  box-shadow: 0 2px 8px rgba(0, 162, 199, 0.35);
+  flex-shrink: 0;
+}
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title h1 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.header-title .header-subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ── Alert Banner Zone ──────────────────────────────────── */
+#alert-zone {
+  flex-shrink: 0;
+}
+
+/* ── Main Content ───────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  /* allow scroll if viewport is small */
+  overflow-y: auto;
+}
+
+/* ── Dashboard Grid ─────────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+/* Every direct child of dashboard-grid is full-width */
+.dashboard-grid > * {
+  width: 100%;
+  min-width: 0;   /* prevent overflow from grid blowout */
+}
+
+/* Row 2: Graph + Gauge side by side */
+.grid-row-graph-gauge {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-4);
+  min-height: 340px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Both children fill their column */
+.grid-row-graph-gauge > * {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Responsive Breakpoints ─────────────────────────────── */
+@media (max-width: 1100px) {
+  .grid-row-graph-gauge {
+    grid-template-columns: 1fr;
+    grid-template-rows: 320px auto;
+  }
+
+  .app-main {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .app-main {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .grid-row-graph-gauge {
+    grid-template-columns: 1fr;
+  }
+
+  .header-title .header-subtitle {
+    display: none;
+  }
+}
+
+/* ── Side Panel Layout ──────────────────────────────────── */
+.side-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 56, 89, 0.30);
+  z-index: var(--z-panel);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  backdrop-filter: blur(2px);
+}
+
+.side-panel-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(420px, 90vw);
+  background: #ffffff;
+  border-left: 1px solid var(--color-border-card);
+  box-shadow: -8px 0 32px rgba(13, 56, 89, 0.12);
+  z-index: calc(var(--z-panel) + 1);
+  transform: translateX(100%);
+  transition: transform var(--transition-slow);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel.open {
+  transform: translateX(0);
+}

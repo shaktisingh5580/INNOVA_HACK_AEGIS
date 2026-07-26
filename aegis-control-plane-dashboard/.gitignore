@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+
+# Node (if added later)
+node_modules/
+dist/
+.env
+.env.local
+
+# Python cache (local server)
+__pycache__/
+*.pyc
